@@ -1,0 +1,592 @@
+const express = require('express');
+const sql = require('mssql');
+const cors = require('cors');
+const axios = require('axios');
+const path = require('path');
+const { exec } = require('child_process'); 
+const logger = require('./logger');
+const { kiemTraVaGhiSo, batBuocLaAdmin } = require('./middleware');
+require('dotenv').config({ path: '.env' });
+const { GoogleGenerativeAI, SchemaType } = require('@google/generative-ai');
+const app = express();
+const corsOptions = {
+    origin: '*', // Cổng mặc định của Live Server VSCode
+     allowedHeaders: ['Content-Type', 'role', 'employeeid'],
+    optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
+app.use(express.json());
+
+// Trạm gác cơ bản: Ghi sổ toàn bộ ai đi vào API
+app.use(kiemTraVaGhiSo);
+// Đặt trang mặc định là login.html khi truy cập http://localhost:3000/
+
+// ==========================================
+// 1. CẤU HÌNH HỆ THỐNG
+// ==========================================
+const dbConfig = {
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    server: process.env.DB_SERVER,
+    port: parseInt(process.env.DB_PORT) || 1433,
+    database: process.env.DB_NAME,
+    options: {
+        encrypt: false,
+        trustServerCertificate: true
+    }
+};
+
+// Cấu hình SAP
+const sapAuth = {
+    username: process.env.SAP_USERNAME,
+    password: process.env.SAP_PASSWORD
+};
+// URL chốt hạ có số 5
+const sapSoapUrl = process.env.SAP_URL;
+
+// 1.5. API ĐĂNG NHẬP
+// ==========================================
+app.post('/api/login', async (req, res) => {
+    try {
+        const { username, password } = req.body; 
+        const pool = await sql.connect(dbConfig); 
+        
+        const result = await pool.request()
+            .input('user', sql.NVarChar, username)
+            .input('pass', sql.NVarChar, password)
+            .query(`
+                SELECT EmployeeID, EmployeeName, Role 
+                FROM Employees 
+                WHERE Username = @user AND Password = @pass
+            `);
+        if (result.recordset.length > 0) {
+            const user = result.recordset[0];
+            res.json({
+                success: true,
+                message: "Đăng nhập thành công!",
+                data: {
+                    id: user.EmployeeID,
+                    name: user.EmployeeName,
+                    role: user.Role
+                }
+            });
+        } else {
+            res.status(401).json({ success: false, message: "Sai tài khoản/mật khẩu!" });
+        }
+    } catch (err) {
+        res.status(500).json({ success: false, message: "Lỗi Server!" });
+    }
+});
+// ===================================
+// 2. API ĐỌC TỪ LOCAL SQL 
+// ==========================================
+
+app.get('/api/customers', async (req, res) => {
+    try {
+        let pool = await sql.connect(dbConfig);
+        let result = await pool.request().query('SELECT CustomerID, CustomerName FROM Customers');
+        res.json(result.recordset);
+    } catch (err) {
+        console.error("Lỗi Database Khách hàng:", err.message);
+        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+    }
+});
+
+app.get('/api/products', async (req, res) => {
+    try {
+        let pool = await sql.connect(dbConfig);
+        let result = await pool.request().query('SELECT ProductID, ProductName, UnitCode FROM Products');
+        res.json(result.recordset);
+    } catch (err) {
+        console.error("Lỗi Database Sản phẩm:", err.message);
+        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+    }
+});
+
+app.get('/api/employees', async (req, res) => {
+    try {
+        const pool = await sql.connect(dbConfig);
+        const result = await pool.request().query('SELECT EmployeeID, EmployeeName FROM Employees ORDER BY EmployeeName');
+        res.json(result.recordset);
+    } catch (err) {
+        console.error("Lỗi Database Nhân viên:", err.message);
+        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+    }
+});
+
+// ==========================================
+// 3. API TẠO ĐƠN HÀNG LÊN SAP (BẢN CHUẨN - KHÔNG ACTION CODE)
+// ==========================================
+// ==========================================
+// 3. API TẠO ĐƠN HÀNG LÊN SAP (CẤU TRÚC CHUẨN SAP BYDESIGN)
+// ==========================================
+app.post('/api/create-order', async (req, res) => {
+    const { CustomerID, EmployeeID, Items } = req.body;
+
+    try {
+        console.log(`\n--- YÊU CẦU ĐẶT HÀNG MỚI ---`);
+        console.log(`Khách: ${CustomerID}`);
+        console.log("Danh sách sản phẩm nhận được:", Items);
+
+        if (!Items || Items.length === 0) {
+            return res.status(400).json({ message: "Chưa có sản phẩm nào được chọn!" });
+        }
+
+        // BƯỚC 1: RÁP SẢN PHẨM (Sửa thành ItemScheduleLine và thêm actionCode)
+        let itemsXml = '';
+        Items.forEach((item, index) => {
+            itemsXml += `
+            <Item actionCode="01">
+                <ID>${(index + 1) * 10}</ID>
+                <ItemProduct>
+                    <ProductInternalID>${item.ProductID}</ProductInternalID>
+                </ItemProduct>
+                <ItemScheduleLine>
+                    <Quantity unitCode="EA">${item.Quantity}</Quantity>
+                </ItemScheduleLine>
+            </Item>`;
+        });
+
+        // BƯỚC 2: RÁP PAYLOAD XML (Thêm actionCode vào SalesOrder)
+        const soapRequestXml = `
+        <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:glob="http://sap.com/xi/SAPGlobal20/Global">
+           <soapenv:Header/>
+           <soapenv:Body>
+              <glob:SalesOrderBundleMaintainRequest_sync>
+                 <BasicMessageHeader/>
+                 <SalesOrder actionCode="01">
+                    <Name languageCode="EN">Thực tập</Name>
+                    <AccountParty>
+                       <PartyID>${CustomerID}</PartyID>
+                    </AccountParty>
+                    <EmployeeResponsibleParty>
+                       <PartyID>${EmployeeID}</PartyID>
+                    </EmployeeResponsibleParty>
+                    ${itemsXml}
+                 </SalesOrder>
+              </glob:SalesOrderBundleMaintainRequest_sync>
+           </soapenv:Body>
+        </soapenv:Envelope>`;
+
+        console.log("--- TOÀN BỘ ĐOẠN XML SẼ GỬI LÊN SAP ---");
+        console.log(soapRequestXml);
+        console.log("---------------------------------------");
+
+        console.log("-> Đang đẩy thẳng XML lên hệ thống SAP...");
+        const response = await axios.post(sapSoapUrl, soapRequestXml, {
+            auth: sapAuth,
+            headers: {
+                'Content-Type': 'text/xml; charset=utf-8'
+            }
+        });
+
+        // BƯỚC 3: KIỂM TRA PHẢN HỒI TỪ SAP
+        const parser = new xml2js.Parser({ explicitArray: false, ignoreAttrs: true, tagNameProcessors: [xml2js.processors.stripPrefix] });
+        const result = await parser.parseStringPromise(response.data);
+        
+        let isError = false;
+        let errorMsg = '';
+        
+        try {
+            const log = result.Envelope.Body.SalesOrderBundleMaintainConfirmation_sync.Log;
+            if (log && log.MaximumLogItemSeverityCode === '3') {
+                isError = true;
+                let items = Array.isArray(log.Item) ? log.Item : [log.Item];
+                errorMsg = items.map(i => i.Note).join('; ');
+            }
+        } catch(e) {}
+
+        if (isError) {
+            console.error("SAP trả về lỗi:", errorMsg);
+            return res.status(400).json({ success: false, message: errorMsg });
+        }
+
+        // BƯỚC 4: Lấy mã đơn hàng mới từ SAP về lưu vào SQL Server
+        const newOrderID = result.Envelope.Body.SalesOrderBundleMaintainConfirmation_sync.SalesOrder.ID;
+        console.log(`Tạo đơn hàng trên SAP thành công! Mã đơn hàng mới: ${newOrderID}`);
+        
+        const pool = await sql.connect(dbConfig);
+        
+        // Lưu Order
+        let totalRev = 0;
+        Items.forEach(i => totalRev += i.Quantity * 1000); // Tạm tính doanh thu nếu chưa có
+        
+        await pool.request()
+            .input('oid', sql.VarChar, newOrderID)
+            .input('cid', sql.VarChar, CustomerID)
+            .input('eid', sql.VarChar, EmployeeID)
+            .input('pdate', sql.DateTime, new Date())
+            .input('status', sql.NVarChar, 'Unknown')
+            .input('dist', sql.NVarChar, 'Unknown')
+            .input('rev', sql.Float, totalRev)
+            .query(`INSERT INTO Orders (OrderID, CustomerID, EmployeeID, PostingDate, OrderStatus, DistributionChannel, TotalRevenue, SyncDate) 
+                    VALUES (@oid, @cid, @eid, @pdate, @status, @dist, @rev, GETDATE())`);
+                    
+        // Lưu OrderDetails
+        for (let item of Items) {
+            await pool.request()
+                .input('oid', sql.VarChar, newOrderID)
+                .input('pid', sql.VarChar, item.ProductID)
+                .input('qty', sql.Int, parseInt(item.Quantity))
+                .input('amt', sql.Decimal(18,2), parseInt(item.Quantity) * 1000)
+                .query(`INSERT INTO OrderDetails (OrderID, ProductID, Quantity, Amount) VALUES (@oid, @pid, @qty, @amt)`);
+        }
+
+        res.json({ message: `Đã tạo đơn hàng [${newOrderID}] thành công!` });
+
+    } catch (error) {
+        console.error("❌ Lỗi hệ thống:", error.message);
+        if (error.response && error.response.data) {
+            console.error("Chi tiết phản hồi lỗi từ SAP:\n", error.response.data);
+        }
+        res.status(500).json({ message: "Lỗi kết nối hoặc xử lý đơn hàng trên SAP." });
+    }
+});
+
+// ==========================================
+// 4. API DÀNH CHO TRANG DASHBOARD BÁO CÁO
+// ==========================================
+// ==========================================
+// 4. API BÁO CÁO DASHBOARD (CÓ PHÂN QUYỀN)
+// ==========================================
+app.get('/api/dashboard', async (req, res) => {
+    try {
+        const role = req.headers['role'];
+        const empId = req.headers['employeeid'];
+
+        let dieuKienLoc = "";
+        if (role === 'ADMIN') {
+            dieuKienLoc = "";
+        } else if (role === 'SALES') {
+            dieuKienLoc = `WHERE O.EmployeeID = '${empId}'`;
+        } else {
+            return res.status(403).json({ success: false, message: "Thẻ giả mạo!" });
+        }
+
+        const pool = await sql.connect(dbConfig);
+
+        // Truy vấn 1: Tổng quan KPI
+        const kpiResult = await pool.query(`
+            SELECT 
+                COUNT(O.OrderID) as TotalOrders,
+                ISNULL(SUM(O.TotalRevenue), 0) as TotalRevenue,
+                COUNT(DISTINCT O.CustomerID) as TotalCustomers
+            FROM Orders O
+            ${dieuKienLoc}
+        `);
+
+        // Truy vấn 2: Danh sách đơn gần đây
+        const recentOrders = await pool.query(`
+            SELECT TOP 500 O.OrderID, O.PostingDate, C.CustomerName, O.TotalRevenue, O.OrderStatus, O.DistributionChannel, E.EmployeeName
+            FROM Orders O
+            LEFT JOIN Customers C ON O.CustomerID = C.CustomerID
+            LEFT JOIN Employees E ON O.EmployeeID = E.EmployeeID
+            ${dieuKienLoc}
+            ORDER BY O.PostingDate DESC
+        `);
+
+        // Truy vấn 3: Biểu đồ doanh thu
+        const chartData = await pool.query(`
+            SELECT 
+                CONCAT(N'Tháng ', MONTH(O.PostingDate), ' - ', YEAR(O.PostingDate)) as MonthLabel,
+                SUM(O.TotalRevenue) as MonthlyRevenue
+            FROM Orders O
+            ${dieuKienLoc}
+            GROUP BY CONCAT(N'Tháng ', MONTH(O.PostingDate), ' - ', YEAR(O.PostingDate)), YEAR(O.PostingDate), MONTH(O.PostingDate)
+            ORDER BY YEAR(O.PostingDate), MONTH(O.PostingDate)
+        `);
+
+        // Truy vấn 4: Dữ liệu theo Kênh phân phối (OTC/ETC)
+        const businessModelData = await pool.query(`
+            SELECT O.DistributionChannel, 
+                   ISNULL(SUM(O.TotalRevenue), 0) as TotalRevenue, 
+                   COUNT(O.OrderID) as TotalOrders
+            FROM Orders O
+            ${dieuKienLoc}
+            GROUP BY O.DistributionChannel
+        `);
+
+        // Truy vấn 5: Sản phẩm bán chạy
+        const productData = await pool.query(`
+            SELECT TOP 10 P.ProductName, SUM(OD.Quantity) as TotalQuantity
+            FROM OrderDetails OD
+            JOIN Orders O ON OD.OrderID = O.OrderID
+            JOIN Products P ON OD.ProductID = P.ProductID
+            ${dieuKienLoc}
+            GROUP BY P.ProductName
+            ORDER BY TotalQuantity DESC
+        `);
+
+        // Truy vấn 6: Khách hàng mua nhiều
+        const customerData = await pool.query(`
+            SELECT TOP 10 C.CustomerName, COUNT(O.OrderID) as TotalOrders
+            FROM Orders O
+            JOIN Customers C ON O.CustomerID = C.CustomerID
+            ${dieuKienLoc}
+            GROUP BY C.CustomerName
+            ORDER BY TotalOrders DESC
+        `);
+
+        res.json({
+            success: true,
+            kpis: kpiResult.recordset[0],
+            recentOrders: recentOrders.recordset,
+            chartData: chartData.recordset,
+            businessModelData: businessModelData.recordset,
+            productData: productData.recordset,
+            customerData: customerData.recordset
+        });
+
+    } catch (error) {
+        console.error("Lỗi API Dashboard:", error);
+        res.status(500).json({ success: false, message: "Lỗi kết nối CSDL" });
+    }
+});
+        
+// ==========================================
+// 5. API TÌM KIẾM VÀ CHI TIẾT HÓA ĐƠN
+// ==========================================
+    app.get('/api/search', async (req, res) => {
+        try {
+            const role = req.headers['role'];
+            const empId = req.headers['employeeid'];
+            
+            let dieuKienLoc = "";
+            if (role === 'ADMIN') {
+                dieuKienLoc = "";
+            } else if (role === 'SALES') {
+                dieuKienLoc = `AND O.EmployeeID = @empId`;
+            } else {
+                return res.status(403).json({ success: false, message: "Thẻ giả mạo!" });
+            }
+
+            const keyword = req.query.q || '';
+            const fromDate = req.query.from || '';
+            const toDate = req.query.to || '';
+            const pool = await sql.connect(dbConfig);
+            let queryStr = `
+                SELECT TOP 500 O.OrderID, O.PostingDate, C.CustomerName, O.TotalRevenue, O.OrderStatus, O.DistributionChannel, E.EmployeeName
+                FROM Orders O
+                LEFT JOIN Customers C ON O.CustomerID = C.CustomerID
+                LEFT JOIN Employees E ON O.EmployeeID = E.EmployeeID
+                WHERE (O.OrderID LIKE @kw OR C.CustomerName LIKE @kw OR E.EmployeeName LIKE @kw OR CONVERT(VARCHAR, O.PostingDate, 103) LIKE @kw)
+                ${dieuKienLoc}
+            `;
+            if(fromDate) queryStr += ` AND O.PostingDate >= @from`;
+            if(toDate) queryStr += ` AND O.PostingDate <= @to`;
+            queryStr += ` ORDER BY O.PostingDate DESC`;
+            
+            let reqObj = pool.request().input('kw', sql.NVarChar, `%${keyword}%`);
+            if(role === 'SALES') reqObj.input('empId', sql.VarChar, empId);
+            if(fromDate) reqObj.input('from', sql.DateTime, new Date(fromDate + 'T00:00:00.000Z'));
+            if(toDate) reqObj.input('to', sql.DateTime, new Date(toDate + 'T23:59:59.999Z'));
+            
+            const searchResult = await reqObj.query(queryStr);
+        res.json({ success: true, results: searchResult.recordset });
+    } catch (err) {
+        res.status(500).json({ success: false });
+    }
+});
+
+app.get('/api/order-detail/:id', async (req, res) => {
+    try {
+        const pool = await sql.connect(dbConfig);
+        const orderInfo = await pool.request().input('id', sql.VarChar, req.params.id).query(`
+            SELECT O.*, C.CustomerName 
+            FROM Orders O 
+            LEFT JOIN Customers C ON O.CustomerID = C.CustomerID 
+            WHERE O.OrderID = @id
+        `);
+        const items = await pool.request().input('id', sql.VarChar, req.params.id).query(`
+            SELECT * 
+            FROM OrderItems 
+            WHERE OrderID = @id
+            ORDER BY LineNumber ASC
+        `);
+        res.json({ success: true, order: orderInfo.recordset[0], items: items.recordset });
+    } catch (err) {
+        res.status(500).json({ success: false });
+    }
+});
+
+// ==========================================
+// 5.5. API ĐỒNG BỘ DỮ LIỆU TỪ SAP (SYNC)
+// ==========================================
+app.get('/api/sync-sap', (req, res) => {
+    console.log("-> Yêu cầu đồng bộ SAP từ Dashboard...");
+    const { exec } = require('child_process');
+    exec('node syncOrders.js', { cwd: __dirname }, (error, stdout, stderr) => {
+        if (error) {
+            console.error("Lỗi khi chạy file đồng bộ:", error);
+            return res.status(500).json({ success: false, message: "Đồng bộ thất bại, xem log server." });
+        }
+        console.log("Kết quả đồng bộ:\n", stdout);
+        res.json({ success: true, message: "Đồng bộ thành công dữ liệu mới nhất từ SAP!" });
+    });
+});
+// ==========================================
+// 5. AI CHATBOT (GEMINI FUNCTION CALLING)
+// ==========================================
+const fs = require('fs');
+
+const chatTools = [{
+  functionDeclarations: [
+    {
+      name: "execute_sql",
+      description: "Truy vấn dữ liệu từ cơ sở dữ liệu. Sử dụng T-SQL (SQL Server). Bảng Orders, OrderDetails, Employees, Customers, Products.",
+      parameters: {
+        type: SchemaType.OBJECT,
+        properties: { query: { type: SchemaType.STRING, description: "Câu lệnh SQL SELECT cần thực thi." } },
+        required: ["query"]
+      }
+    },
+    {
+      name: "delete_order",
+      description: "Xóa một đơn hàng bằng OrderID. Chỉ được phép gọi nếu người dùng là ADMIN.",
+      parameters: {
+        type: SchemaType.OBJECT,
+        properties: { orderId: { type: SchemaType.STRING, description: "Mã đơn hàng cần xóa." } },
+        required: ["orderId"]
+      }
+    },
+    {
+      name: "create_order",
+      description: "Tạo một đơn hàng mới. Bắt buộc phải thu thập đủ 3 thông tin từ khách: Mã khách hàng, Mã sản phẩm và Số lượng. Nếu thiếu, hãy hỏi lại.",
+      parameters: {
+        type: SchemaType.OBJECT,
+        properties: {
+          customerId: { type: SchemaType.STRING, description: "Mã khách hàng" },
+          productId: { type: SchemaType.STRING, description: "Mã sản phẩm" },
+          quantity: { type: SchemaType.INTEGER, description: "Số lượng khách muốn mua" }
+        },
+        required: ["customerId", "productId", "quantity"]
+      }
+    }
+  ]
+}];
+
+app.post('/api/chat', async (req, res) => {
+    try {
+        const { message, history, role, employeeId } = req.body;
+        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+        const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL, tools: chatTools });
+
+        // Đọc luật từ file Text
+        let noiQuyTXT = "Luôn xưng Em và gọi người dùng là Sếp.";
+        if (fs.existsSync('luat_AI.txt')) {
+            noiQuyTXT = fs.readFileSync('luat_AI.txt', 'utf8');
+        }
+
+        const systemPrompt = `[NỘI QUY CÔNG TY]:\n${noiQuyTXT}\n[NGƯỜI DÙNG HIỆN TẠI]: Role là ${role}, Mã là ${employeeId}.
+        - Nếu SALES: Khi truy vấn bảng Orders, BẮT BUỘC thêm điều kiện WHERE EmployeeID = '${employeeId}'. CẤM xóa đơn.
+        - Nếu ADMIN: Toàn quyền.
+        
+        [CẤU TRÚC CƠ SỞ DỮ LIỆU SQL SERVER]:
+        - Customers(CustomerID, CustomerName, Email, Phone, ContactName, DunsID, DiscountCode, LastSyncDate). Lưu ý: Cột DiscountCode chứa mã chiết khấu thanh toán (Vd: Z028, Z014).
+        - Discounts(DiscountCode, DiscountName, DiscountPercent). Dùng bảng này để tra cứu ý nghĩa phần trăm của mã giảm giá.
+        - Orders(OrderID, CustomerID, EmployeeID, PostingDate, OrderStatus, DistributionChannel, TotalRevenue, SyncDate).
+        - OrderDetails(OrderID, ProductID, Quantity, Amount).
+        - Products(ProductID, ProductName, UnitCode).
+        
+        [MẸO TRUY VẤN DỮ LIỆU]:
+        - Khi hỏi về "chiết khấu", "discount" hoặc "bao nhiêu phần trăm": Tìm mã DiscountCode trong bảng Customers, sau đó JOIN với bảng Discounts (ON Customers.DiscountCode = Discounts.DiscountCode) để lấy DiscountName và DiscountPercent.
+        - Khi hỏi "số điện thoại": Lấy cột Phone từ bảng Customers.
+        - Khi hỏi "khách hàng đã mua bao nhiêu": Dùng hàm SUM(TotalRevenue) từ bảng Orders JOIN với Customers.
+        - Bắt buộc dùng LIKE N'%từ_khóa%' khi tìm kiếm tiếng Việt.`;
+
+        let fullHistory = [{ role: "user", parts: [{ text: systemPrompt }] }, { role: "model", parts: [{ text: "Đã rõ." }] }];
+        if (history && Array.isArray(history)) {
+            fullHistory = fullHistory.concat(history);
+        }
+
+        const chat = model.startChat({
+            history: fullHistory
+        });
+
+        let result = await chat.sendMessage(message);
+        let MAX_TURNS = 5;
+        let turn = 0;
+        let finalReply = "";
+
+        while (turn < MAX_TURNS) {
+            let responseParts = result.response.functionCalls();
+            if (responseParts && responseParts.length > 0) {
+                const call = responseParts[0];
+                let apiResponse = "";
+                let pool;
+                try { pool = await sql.connect(dbConfig); } catch(e) { pool = sql; } // Tận dụng global pool nếu đã connect
+                
+                if (call.name === "execute_sql") {
+                    let sqlQuery = call.args.query;
+                    console.log(`[AI ĐANG TRUY VẤN SQL]: ${sqlQuery}`);
+
+                    if (role !== 'ADMIN' && !sqlQuery.includes(employeeId)) {
+                       apiResponse = JSON.stringify({ error: "Lỗi: Không được xem dữ liệu người khác." });
+                    } else if (!sqlQuery.toLowerCase().trim().startsWith("select")) {
+                       apiResponse = JSON.stringify({ error: "Lỗi: Chỉ cho phép lệnh SELECT." });
+                    } else {
+                       try { 
+                           const dbRes = await pool.query(sqlQuery); 
+                           const dataGioiHan = dbRes.recordset.slice(0, 5); 
+                           apiResponse = JSON.stringify(dataGioiHan); 
+                           console.log(`[SQL TRẢ VỀ THÀNH CÔNG]: Lấy được ${dbRes.recordset.length} dòng.`);
+                       } catch(e) { 
+                           apiResponse = JSON.stringify({ error: e.message }); 
+                           console.log(`[LỖI SQL]: ${e.message}`);
+                       }
+                    }
+                }
+                else if (call.name === "delete_order") {
+                    if (role === 'ADMIN') {
+                        try {
+                            await pool.request().input('id', sql.VarChar, call.args.orderId).query(`DELETE FROM OrderDetails WHERE OrderID = @id; DELETE FROM Orders WHERE OrderID = @id;`);
+                            apiResponse = JSON.stringify({ success: `Đã xóa đơn ${call.args.orderId}` });
+                        } catch(e) { apiResponse = JSON.stringify({ error: e.message }); }
+                    } else { apiResponse = JSON.stringify({ error: "Access Denied." }); }
+                }
+                else if (call.name === "create_order") {
+                    try {
+                        const orderResult = await pool.request()
+                            .input('custId', sql.VarChar, call.args.customerId)
+                            .input('empId', sql.VarChar, employeeId)
+                            .query(`INSERT INTO Orders (CustomerID, EmployeeID, OrderDate, Status) VALUES (@custId, @empId, GETDATE(), 'Pending'); SELECT SCOPE_IDENTITY() AS NewOrderID;`);
+                        const newOrderId = orderResult.recordset[0].NewOrderID;
+                        await pool.request()
+                            .input('oId', sql.Int, newOrderId).input('pId', sql.VarChar, call.args.productId).input('qty', sql.Int, call.args.quantity)
+                            .query(`INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES (@oId, @pId, @qty);`);
+                        apiResponse = JSON.stringify({ success: `Tạo đơn thành công! Mã đơn: ${newOrderId}` });
+                    } catch(e) { apiResponse = JSON.stringify({ error: e.message }); }
+                }
+
+                result = await chat.sendMessage([{ functionResponse: { name: call.name, response: { result: apiResponse } } }]);
+                turn++;
+            } else {
+                finalReply = result.response.text();
+                break;
+            }
+        }
+        
+        if (!finalReply || finalReply.trim() === '') {
+            finalReply = "Em đã xử lý xong nhưng không diễn đạt được. Sếp thông cảm kiểm tra log nhé!";
+        }
+        res.json({ success: true, reply: finalReply });
+    } catch (err) {
+        console.error("Chat Error:", err);
+        res.json({ success: false, message: err.message });
+    }
+});
+
+
+
+
+
+
+// ==========================================
+// 6. KHỞI ĐỘNG SERVER
+// ==========================================
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`\n🚀 Hệ thống đã sẵn sàng!`);
+    console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
+});
+// Đặt trang mặc định là login.html khi truy cập http://localhost:3000/

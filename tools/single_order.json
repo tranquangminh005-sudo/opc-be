@@ -1,0 +1,2052 @@
+{
+  "ID": "338769",
+  "UUID": "09a66ac2-9e86-1fe0-8d8a-4b6f44397756",
+  "PostingDate": "2025-05-19T01:41:18Z",
+  "Name": "APP_MOBILE_OPC",
+  "ChangeStateID": "                 20250519020129.0601450",
+  "DataOriginTypeCode": "1",
+  "ServiceConfirmationCreationCode": "3",
+  "Status": {
+    "PaymentAuthorisationStatusCode": "4",
+    "PaymentAuthorisationStatusName": "Authorization not Required",
+    "ItemListCancellationStatusCode": "1",
+    "ItemListCancellationStatusName": "Not Canceled",
+    "ItemListCustomerOrderLifeCycleStatusCode": "3",
+    "ItemListCustomerOrderLifeCycleStatusName": "Completed",
+    "ItemListFulfilmentProcessingStatusCode": "3",
+    "ItemListFulfilmentProcessingStatusName": "Finished",
+    "ItemListPlanningReleaseStatusCode": "6",
+    "ItemListPlanningReleaseStatusName": "Not Relevant",
+    "ItemListExecutionReleaseStatusCode": "6",
+    "ItemListExecutionReleaseStatusName": "Not Relevant",
+    "ConfirmationIssuingStatusCode": "1",
+    "ConfirmationIssuingStatusName": "Not Issued",
+    "ItemListInvoiceProcessingStatusCode": "3",
+    "ItemListInvoiceProcessingStatusName": "Finished",
+    "ApprovalStatusCode": "2",
+    "ApprovalStatusName": "Approval not Necessary",
+    "ItemListProductAvailabilityConfirmationStatusCode": "4",
+    "ItemListProductAvailabilityConfirmationStatusName": "Confirmed Sufficiently",
+    "ConsistencyStatusCode": "3",
+    "ConsistencyStatusName": "Consistent",
+    "GeneralDataCompletenessStatusCode": "3",
+    "GeneralDataCompletenessStatusName": "Complete",
+    "InvoicingBlockingStatusCode": "1",
+    "InvoicingBlockingStatusName": "Not Blocked",
+    "FulfilmentBlockingStatusCode": "1",
+    "FulfilmentBlockingStatusName": "Not Blocked",
+    "CustomerRequestReleaseStatusCode": "6",
+    "CustomerRequestReleaseStatusName": "Not Relevant",
+    "ReleaseStatusCode": "3",
+    "ReleaseStatusName": "Released"
+  },
+  "BusinessTransactionDocumentReference": [
+    {
+      "BusinessTransactionDocumentReference": {
+        "ID": "280852",
+        "UUID": "ef171135-51cb-1fd0-8d8a-a07d17edbfb7",
+        "TypeCode": "73"
+      },
+      "BusinessTransactionDocumentRelationshipRoleCode": "2"
+    },
+    {
+      "BusinessTransactionDocumentReference": {
+        "ID": "278294",
+        "UUID": "ef171135-51cb-1fd0-8d8a-a1fcac3cbfb7",
+        "TypeCode": "28"
+      },
+      "BusinessTransactionDocumentRelationshipRoleCode": "2"
+    }
+  ],
+  "SalesAndServiceBusinessArea": {
+    "SalesOrganisationID": "OPC_NA_01",
+    "DistributionChannelCode": "02"
+  },
+  "BillToParty": {
+    "PartyID": "3041818",
+    "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+    "Address": {
+      "Telephone": {
+        "Number": {
+          "SubscriberID": "0366686616",
+          "CountryCode": "VN",
+          "CountryDiallingCode": "+84"
+        },
+        "FormattedNumberDescription": "+84 366686616",
+        "DefaultConventionalPhoneNumberIndicator": "true"
+      },
+      "DisplayName": {
+        "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "21",
+        "CityName": "Tỉnh Thanh Hóa",
+        "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+        "TimeZoneCode": "UTC+7"
+      }
+    }
+  },
+  "AccountParty": {
+    "PartyID": "3041818",
+    "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+    "Address": {
+      "Telephone": {
+        "Number": {
+          "SubscriberID": "0366686616",
+          "CountryCode": "VN",
+          "CountryDiallingCode": "+84"
+        },
+        "FormattedNumberDescription": "+84 366686616",
+        "DefaultConventionalPhoneNumberIndicator": "true"
+      },
+      "DisplayName": {
+        "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "21",
+        "CityName": "Tỉnh Thanh Hóa",
+        "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+        "TimeZoneCode": "UTC+7"
+      }
+    },
+    "ContactParty": {
+      "PartyID": "3041819",
+      "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d3d7fb7",
+      "Address": {
+        "Telephone": {
+          "Number": {
+            "SubscriberID": "0366686616",
+            "CountryCode": "VN",
+            "CountryDiallingCode": "+84"
+          },
+          "FormattedNumberDescription": "+84 366686616",
+          "DefaultConventionalPhoneNumberIndicator": "true"
+        },
+        "DisplayName": {
+          "FormattedName": "NGUYỄN THỊ PHƯƠNG"
+        },
+        "Name": {
+          "Name": {
+            "FirstLineName": "QUẦY THUỐC THU PHƯƠNG",
+            "SecondLineName": "NGUYỄN THỊ PHƯƠNG"
+          }
+        },
+        "PostalAddress": {
+          "CountryCode": "VN",
+          "RegionCode": "21",
+          "CityName": "Tỉnh Thanh Hóa",
+          "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+          "TimeZoneCode": "UTC+7"
+        }
+      },
+      "MainIndicator": "true"
+    }
+  },
+  "PayerParty": {
+    "PartyID": "3041818",
+    "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+    "Address": {
+      "Telephone": {
+        "Number": {
+          "SubscriberID": "0366686616",
+          "CountryCode": "VN",
+          "CountryDiallingCode": "+84"
+        },
+        "FormattedNumberDescription": "+84 366686616",
+        "DefaultConventionalPhoneNumberIndicator": "true"
+      },
+      "DisplayName": {
+        "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "21",
+        "CityName": "Tỉnh Thanh Hóa",
+        "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+        "TimeZoneCode": "UTC+7"
+      }
+    }
+  },
+  "ProductRecipientParty": {
+    "PartyID": "3041818",
+    "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+    "Address": {
+      "Telephone": {
+        "Number": {
+          "SubscriberID": "0366686616",
+          "CountryCode": "VN",
+          "CountryDiallingCode": "+84"
+        },
+        "FormattedNumberDescription": "+84 366686616",
+        "DefaultConventionalPhoneNumberIndicator": "true"
+      },
+      "DisplayName": {
+        "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "21",
+        "CityName": "Tỉnh Thanh Hóa",
+        "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+        "TimeZoneCode": "UTC+7"
+      }
+    }
+  },
+  "EmployeeResponsibleParty": {
+    "PartyID": "8000000423",
+    "StandardID": "101718",
+    "AddressHostUUID": "635ba7f2-7d13-1eed-b38e-c91dcfa8f4cc",
+    "Address": {
+      "DisplayName": {
+        "FormattedName": "VÂN LÊ THỊ"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "VÂN LÊ THỊ"
+        }
+      }
+    }
+  },
+  "SellerParty": {
+    "PartyID": "OPC_NA",
+    "AddressHostUUID": "a9c4ef31-2865-1eef-a795-aa4b4037ff99",
+    "Address": {
+      "Email": {
+        "URI": "kt.ngheanopc@opcpharma.com",
+        "DefaultIndicator": "true"
+      },
+      "DisplayName": {
+        "FormattedName": "Chi nhánh Nghệ An"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "Chi nhánh Nghệ An"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "22",
+        "CityName": "TP.Vinh",
+        "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+        "HouseID": "Số 99B",
+        "TimeZoneCode": "UTC+7"
+      }
+    }
+  },
+  "SalesUnitParty": {
+    "PartyID": "OPC_NA_01",
+    "AddressHostUUID": "6dfdd409-2588-1edd-bff9-3a744ea5ba98",
+    "Address": {
+      "DisplayName": {
+        "FormattedName": "Tổ trình dược Nghệ An"
+      },
+      "Name": {
+        "Name": {
+          "FirstLineName": "Tổ trình dược"
+        }
+      },
+      "PostalAddress": {
+        "CountryCode": "VN",
+        "RegionCode": "22",
+        "CityName": "TP.Vinh",
+        "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+        "HouseID": "Số 99B",
+        "TimeZoneCode": "UTC+7"
+      }
+    }
+  },
+  "RequestedFulfillmentPeriodPeriodTerms": {
+    "StartDateTime": "2025-05-19T00:00:00Z",
+    "EndDateTime": "2025-05-20T00:00:00Z"
+  },
+  "DeliveryTerms": {
+    "DeliveryPriorityCode": "3",
+    "PartialDeliveryControlCode": "3",
+    "CompleteDeliveryRequestedIndicator": "true"
+  },
+  "PricingTerms": {
+    "CurrencyCode": "VND",
+    "PriceDateTime": "2025-05-19T01:41:18Z",
+    "GrossAmountIndicator": "false"
+  },
+  "InvoiceTerms": {
+    "ProposedInvoiceDate": "2025-05-19"
+  },
+  "Item": [
+    {
+      "ID": "10",
+      "ProcessingTypeCode": "TAN",
+      "PostingDate": "2025-05-19T01:41:18Z",
+      "Description": "CEZIRNATE 500 mg  (Hộp 20 BP)",
+      "FulfilmentPartyCategoryCode": "1",
+      "Status": {
+        "ConsistencyStatusCode": "3",
+        "ConsistencyStatusName": "Consistent",
+        "ProductAvailabilityConfirmationStatusCode": "4",
+        "ProductAvailabilityConfirmationStatusName": "Confirmed Sufficiently",
+        "FulfilmentDataCompletenessStatusCode": "3",
+        "FulfilmentDataCompletenessStatusName": "Complete",
+        "InvoicingDataCompletenessStatusCode": "3",
+        "InvoicingDataCompletenessStatusName": "Complete",
+        "PricingDataCompletenessStatusCode": "3",
+        "PricingDataCompletenessStatusName": "Complete",
+        "GeneralDataCompletenessStatusCode": "3",
+        "GeneralDataCompletenessStatusName": "Complete",
+        "FulfilmentProcessingStatusCode": "3",
+        "FulfilmentProcessingStatusName": "Finished",
+        "InvoiceProcessingStatusCode": "3",
+        "InvoiceProcessingStatusName": "Finished",
+        "CustomerOrderLifeCycleStatusCode": "3",
+        "CustomerOrderLifeCycleStatusName": "Completed",
+        "CancellationStatusCode": "1",
+        "CancellationStatusName": "Not Canceled",
+        "ApprovalStatusCode": "2",
+        "ApprovalStatusName": "Approval not Necessary",
+        "ReleaseStatusCode": "3",
+        "ReleaseStatusName": "Released"
+      },
+      "ItemBusinessTransactionDocumentReference": [
+        {
+          "BusinessTransactionDocumentReference": {
+            "ID": "280852",
+            "UUID": "ef171135-51cb-1fd0-8d8a-a07d17edbfb7",
+            "TypeCode": "73",
+            "ItemID": "10",
+            "ItemUUID": "ef171135-51cb-1fd0-8d8a-a07d17ee1fb7",
+            "ItemTypeCode": "14"
+          },
+          "BusinessTransactionDocumentRelationshipRoleCode": "2"
+        },
+        {
+          "BusinessTransactionDocumentReference": {
+            "ID": "278294",
+            "UUID": "ef171135-51cb-1fd0-8d8a-a1fcac3cbfb7",
+            "TypeCode": "28",
+            "ItemID": "10",
+            "ItemUUID": "ef171135-51cb-1fd0-8d8a-a20637b69fb7",
+            "ItemTypeCode": "002"
+          },
+          "BusinessTransactionDocumentRelationshipRoleCode": "2"
+        }
+      ],
+      "ItemProduct": {
+        "ProductID": "1001099",
+        "ProductInternalID": "1001099",
+        "UnitOfMeasure": "ZH0"
+      },
+      "ItemDeliveryTerms": {
+        "DeliveryPriorityCode": "3",
+        "PartialDeliveryControlCode": "3"
+      },
+      "ItemSalesTerms": {
+        "IndustrialSectorCode": "Z33"
+      },
+      "ItemScheduleLine": [
+        {
+          "ID": "1",
+          "TypeCode": "1",
+          "Quantity": "5.0",
+          "QuantityTypeCode": "ZH0",
+          "QuantityTypeName": "HỘP",
+          "MeasureUnitName": "Hộp",
+          "MeasureUnitCommonName": "Hộp",
+          "DateTimePeriod": {
+            "StartDateTime": "2025-05-19T00:00:00Z",
+            "EndDateTime": "2025-05-20T00:00:00Z"
+          }
+        },
+        {
+          "ID": "12",
+          "TypeCode": "2",
+          "Quantity": "5.0",
+          "QuantityTypeCode": "ZH0",
+          "QuantityTypeName": "HỘP",
+          "MeasureUnitName": "Hộp",
+          "MeasureUnitCommonName": "Hộp",
+          "DateTimePeriod": {
+            "StartDateTime": "2025-05-19T01:59:45Z",
+            "EndDateTime": "2025-05-19T01:59:45Z"
+          },
+          "ProductAvailabilityConfirmationCommitmentCode": "1",
+          "RelatedID": "1"
+        }
+      ],
+      "ProductRecipientItemParty": {
+        "PartyID": "3041818",
+        "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+        "Address": {
+          "Telephone": {
+            "Number": {
+              "SubscriberID": "0366686616",
+              "CountryCode": "VN",
+              "CountryDiallingCode": "+84"
+            },
+            "FormattedNumberDescription": "+84 366686616",
+            "DefaultConventionalPhoneNumberIndicator": "true"
+          },
+          "DisplayName": {
+            "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "21",
+            "CityName": "Tỉnh Thanh Hóa",
+            "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "VendorItemParty": {
+        "PartyID": "OPC_NA",
+        "AddressHostUUID": "a9c4ef31-2865-1eef-a795-aa4b4037ff99",
+        "Address": {
+          "Email": {
+            "URI": "kt.ngheanopc@opcpharma.com",
+            "DefaultIndicator": "true"
+          },
+          "DisplayName": {
+            "FormattedName": "Chi nhánh Nghệ An"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "Chi nhánh Nghệ An"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "22",
+            "CityName": "TP.Vinh",
+            "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+            "HouseID": "Số 99B",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "ShipFromItemLocation": {
+        "LocationID": "OPC_NA",
+        "UsedAddress": {
+          "DisplayName": {
+            "FormattedName": "Chi nhánh Nghệ An"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "Chi nhánh Nghệ An"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "22",
+            "CityName": "TP.Vinh",
+            "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+            "HouseID": "Số 99B",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "PriceAndTaxCalculationItem": {
+        "Status": {
+          "CalculationStatusCode": "2"
+        },
+        "CountryCode": "VN",
+        "TaxationCharacteristicsCode": "312",
+        "TaxationCharacteristicsDeterminationMethodCode": "2",
+        "WithholdingTaxationCharacteristicsCode": " ",
+        "WithholdingTaxationCharacteristicsDeterminationMethodCode": "2",
+        "ItemMainDiscount": {
+          "Description": "Product Discount (%)",
+          "TypeCode": "7PR6",
+          "CategoryCode": "2",
+          "PurposeCode": "1000",
+          "Rate": {
+            "DecimalValue": "-31.0",
+            "MeasureUnitCode": "P1"
+          },
+          "CalculationBasis": {
+            "BaseCode": "1",
+            "Amount": "492855.0"
+          },
+          "CalculatedAmount": "-152785.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "ManuallyChangedIndicator": "true",
+          "OriginCode": "2"
+        },
+        "ItemMainPrice": {
+          "Description": "List Price",
+          "TypeCode": "7PR1",
+          "CategoryCode": "1",
+          "PurposeCode": "1000",
+          "Rate": {
+            "DecimalValue": "98571.0",
+            "CurrencyCode": "VND",
+            "BaseDecimalValue": "1.0",
+            "BaseMeasureUnitCode": "ZH0"
+          },
+          "RateBaseQuantityTypeCode": "ZH0",
+          "CalculationBasis": {
+            "BaseCode": "3",
+            "Quantity": "5.0",
+            "QuantityTypeCode": "ZH0",
+            "Amount": "0.0"
+          },
+          "CalculatedAmount": "492855.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "FixationCode": "4",
+          "OriginCode": "3"
+        },
+        "ItemMainTotal": {
+          "Description": "Total Item Net Value",
+          "Rate": {
+            "DecimalValue": "68014.0",
+            "CurrencyCode": "VND",
+            "BaseDecimalValue": "1.0",
+            "BaseMeasureUnitCode": "ZH0"
+          },
+          "RateBaseQuantityTypeCode": "ZH0",
+          "CalculationBasis": {
+            "BaseCode": "3",
+            "Quantity": "5.0",
+            "QuantityTypeCode": "ZH0",
+            "Amount": "0.0"
+          },
+          "CalculatedAmount": "340070.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "FixationCode": "4",
+          "OriginCode": "3"
+        },
+        "ItemPriceComponent": [
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae0b757",
+            "Description": "Cost",
+            "MajorLevelOrdinalNumberValue": "81",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "0008",
+            "CategoryCode": "1",
+            "PurposeCode": "4110",
+            "Rate": {
+              "DecimalValue": "52657000.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1000.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "263285.0",
+            "RoundingDifferenceAmount": "0.0",
+            "ManuallyChangedIndicator": "true",
+            "OriginCode": "2"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae11757",
+            "Description": "List Price",
+            "MajorLevelOrdinalNumberValue": "10",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR1",
+            "CategoryCode": "1",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "98571.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "492855.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae13757",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "11",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-3.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "492855.0"
+            },
+            "CalculatedAmount": "-14786.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "InactivityReasonCode": "5",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae15757",
+            "Description": "Total Item Net Value",
+            "MajorLevelOrdinalNumberValue": "50",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "68014.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "340070.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae17757",
+            "Description": "Total Item Net Value",
+            "MajorLevelOrdinalNumberValue": "78",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "68014.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "340070.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae19757",
+            "Description": "Total Net Value",
+            "MajorLevelOrdinalNumberValue": "80",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "68014.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "340070.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae1b757",
+            "Description": "Profit Margin",
+            "MajorLevelOrdinalNumberValue": "83",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "15357.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "76785.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae1d757",
+            "Description": "Profit Margin (%)",
+            "MajorLevelOrdinalNumberValue": "84",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "22.579",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "340070.0"
+            },
+            "CalculatedAmount": "76785.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae1f757",
+            "Description": "Tax Values",
+            "MajorLevelOrdinalNumberValue": "90",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "0TTE",
+            "CategoryCode": "4",
+            "PurposeCode": "5100",
+            "Rate": {
+              "DecimalValue": "0.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "340070.0"
+            },
+            "CalculatedAmount": "0.0",
+            "RoundingDifferenceAmount": "0.0",
+            "GroupedIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae21757",
+            "Description": "Total",
+            "MajorLevelOrdinalNumberValue": "100",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "71415.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "357073.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae23757",
+            "Description": "Item Discounts",
+            "MajorLevelOrdinalNumberValue": "110",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "-30557.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "-152785.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae25757",
+            "Description": "Header Discounts",
+            "MajorLevelOrdinalNumberValue": "111",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "0.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "0.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae27757",
+            "Description": "Total Given Discounts (%)",
+            "MajorLevelOrdinalNumberValue": "112",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "-31.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "492855.0"
+            },
+            "CalculatedAmount": "-152785.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae29757",
+            "Description": "List Price",
+            "MajorLevelOrdinalNumberValue": "940",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR1",
+            "CategoryCode": "1",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "98571.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "492855.0",
+            "RoundingDifferenceAmount": "0.0",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bc51ef27757",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "11",
+            "MinorLevelOrdinalNumberValue": "2",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-31.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "492855.0"
+            },
+            "CalculatedAmount": "-152785.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "ManuallyChangedIndicator": "true",
+            "OriginCode": "2"
+          },
+          {
+            "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b5a8d4",
+            "Description": "Value Added Tax (%)",
+            "MajorLevelOrdinalNumberValue": "90",
+            "MinorLevelOrdinalNumberValue": "2",
+            "TypeCode": "VN1",
+            "CategoryCode": "4",
+            "PurposeCode": "5100",
+            "Rate": {
+              "DecimalValue": "5.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "340070.0"
+            },
+            "CalculatedAmount": "17003.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "OriginCode": "1"
+          },
+          {
+            "UUID": "ef171135-51cb-1fd0-8d8a-9caeb4377fb7",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "941",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-3.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "492855.0"
+            },
+            "CalculatedAmount": "-14786.0",
+            "RoundingDifferenceAmount": "0.0",
+            "FixationCode": "4",
+            "InactivityReasonCode": "5",
+            "OriginCode": "3"
+          }
+        ],
+        "ItemProductTaxDetails": {
+          "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a188d4",
+          "ProductTax": {
+            "CountryCode": "VN",
+            "EventTypeCode": "310",
+            "TypeCode": "1",
+            "RateTypeCode": "3",
+            "BaseAmount": "340070.0",
+            "Percent": "5.0",
+            "BaseQuantity": "5.0",
+            "BaseQuantityTypeCode": "ZH0",
+            "Amount": "17003.0",
+            "InternalAmount": "17003.0",
+            "DueCategoryCode": "1"
+          },
+          "TransactionCurrencyProductTax": {
+            "CountryCode": "VN",
+            "EventTypeCode": "310",
+            "TypeCode": "1",
+            "RateTypeCode": "3",
+            "BaseAmount": "340070.0",
+            "Percent": "5.0",
+            "BaseQuantity": "5.0",
+            "BaseQuantityTypeCode": "ZH0",
+            "Amount": "17003.0",
+            "InternalAmount": "17003.0",
+            "DueCategoryCode": "1"
+          }
+        },
+        "ItemTaxationTerms": {
+          "SellerCountryCode": "VN",
+          "SellerTaxID": "12345678",
+          "SellerTaxIdentificationNumberTypeCode": "1",
+          "BuyerCountryCode": "VN",
+          "BuyerTaxID": "2802786670",
+          "BuyerTaxIdentificationNumberTypeCode": "1",
+          "TaxDate": "2025-05-19"
+        }
+      },
+      "OrgPrice": "0.0",
+      "TotalDiscAllocation": "0.0",
+      "PromotionID": "KM_GG_CT7"
+    },
+    {
+      "ID": "20",
+      "ProcessingTypeCode": "TAN",
+      "PostingDate": "2025-05-19T01:41:18Z",
+      "Description": "UPHAXIME 200mg (Hộp 20 VNA)",
+      "FulfilmentPartyCategoryCode": "1",
+      "Status": {
+        "ConsistencyStatusCode": "3",
+        "ConsistencyStatusName": "Consistent",
+        "ProductAvailabilityConfirmationStatusCode": "4",
+        "ProductAvailabilityConfirmationStatusName": "Confirmed Sufficiently",
+        "FulfilmentDataCompletenessStatusCode": "3",
+        "FulfilmentDataCompletenessStatusName": "Complete",
+        "InvoicingDataCompletenessStatusCode": "3",
+        "InvoicingDataCompletenessStatusName": "Complete",
+        "PricingDataCompletenessStatusCode": "3",
+        "PricingDataCompletenessStatusName": "Complete",
+        "GeneralDataCompletenessStatusCode": "3",
+        "GeneralDataCompletenessStatusName": "Complete",
+        "FulfilmentProcessingStatusCode": "3",
+        "FulfilmentProcessingStatusName": "Finished",
+        "InvoiceProcessingStatusCode": "3",
+        "InvoiceProcessingStatusName": "Finished",
+        "CustomerOrderLifeCycleStatusCode": "3",
+        "CustomerOrderLifeCycleStatusName": "Completed",
+        "CancellationStatusCode": "1",
+        "CancellationStatusName": "Not Canceled",
+        "ApprovalStatusCode": "2",
+        "ApprovalStatusName": "Approval not Necessary",
+        "ReleaseStatusCode": "3",
+        "ReleaseStatusName": "Released"
+      },
+      "ItemBusinessTransactionDocumentReference": [
+        {
+          "BusinessTransactionDocumentReference": {
+            "ID": "280852",
+            "UUID": "ef171135-51cb-1fd0-8d8a-a07d17edbfb7",
+            "TypeCode": "73",
+            "ItemID": "20",
+            "ItemUUID": "ef171135-51cb-1fd0-8d8a-a07d17edffb7",
+            "ItemTypeCode": "14"
+          },
+          "BusinessTransactionDocumentRelationshipRoleCode": "2"
+        },
+        {
+          "BusinessTransactionDocumentReference": {
+            "ID": "278294",
+            "UUID": "ef171135-51cb-1fd0-8d8a-a1fcac3cbfb7",
+            "TypeCode": "28",
+            "ItemID": "20",
+            "ItemUUID": "ef171135-51cb-1fd0-8d8a-a20637babfb7",
+            "ItemTypeCode": "002"
+          },
+          "BusinessTransactionDocumentRelationshipRoleCode": "2"
+        }
+      ],
+      "ItemProduct": {
+        "ProductID": "1001058",
+        "ProductInternalID": "1001058",
+        "UnitOfMeasure": "ZH0"
+      },
+      "ItemDeliveryTerms": {
+        "DeliveryPriorityCode": "3",
+        "PartialDeliveryControlCode": "3"
+      },
+      "ItemSalesTerms": {
+        "IndustrialSectorCode": "Z33"
+      },
+      "ItemScheduleLine": [
+        {
+          "ID": "1",
+          "TypeCode": "1",
+          "Quantity": "5.0",
+          "QuantityTypeCode": "ZH0",
+          "QuantityTypeName": "HỘP",
+          "MeasureUnitName": "Hộp",
+          "MeasureUnitCommonName": "Hộp",
+          "DateTimePeriod": {
+            "StartDateTime": "2025-05-19T00:00:00Z",
+            "EndDateTime": "2025-05-20T00:00:00Z"
+          }
+        },
+        {
+          "ID": "12",
+          "TypeCode": "2",
+          "Quantity": "5.0",
+          "QuantityTypeCode": "ZH0",
+          "QuantityTypeName": "HỘP",
+          "MeasureUnitName": "Hộp",
+          "MeasureUnitCommonName": "Hộp",
+          "DateTimePeriod": {
+            "StartDateTime": "2025-05-19T01:59:45Z",
+            "EndDateTime": "2025-05-19T01:59:45Z"
+          },
+          "ProductAvailabilityConfirmationCommitmentCode": "1",
+          "RelatedID": "1"
+        }
+      ],
+      "ProductRecipientItemParty": {
+        "PartyID": "3041818",
+        "AddressHostUUID": "ef171135-51cb-1fd0-8d8a-91a58d34dfb7",
+        "Address": {
+          "Telephone": {
+            "Number": {
+              "SubscriberID": "0366686616",
+              "CountryCode": "VN",
+              "CountryDiallingCode": "+84"
+            },
+            "FormattedNumberDescription": "+84 366686616",
+            "DefaultConventionalPhoneNumberIndicator": "true"
+          },
+          "DisplayName": {
+            "FormattedName": "QUẦY THUỐC THU PHƯƠNG"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "QUẦY THUỐC THU PHƯƠNG"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "21",
+            "CityName": "Tỉnh Thanh Hóa",
+            "StreetName": "Thôn Thắng Tây, Xã Ngư Lộc, H. Hậu Lộc,",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "VendorItemParty": {
+        "PartyID": "OPC_NA",
+        "AddressHostUUID": "a9c4ef31-2865-1eef-a795-aa4b4037ff99",
+        "Address": {
+          "Email": {
+            "URI": "kt.ngheanopc@opcpharma.com",
+            "DefaultIndicator": "true"
+          },
+          "DisplayName": {
+            "FormattedName": "Chi nhánh Nghệ An"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "Chi nhánh Nghệ An"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "22",
+            "CityName": "TP.Vinh",
+            "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+            "HouseID": "Số 99B",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "ShipFromItemLocation": {
+        "LocationID": "OPC_NA",
+        "UsedAddress": {
+          "DisplayName": {
+            "FormattedName": "Chi nhánh Nghệ An"
+          },
+          "Name": {
+            "Name": {
+              "FirstLineName": "Chi nhánh Nghệ An"
+            }
+          },
+          "PostalAddress": {
+            "CountryCode": "VN",
+            "RegionCode": "22",
+            "CityName": "TP.Vinh",
+            "StreetName": "Nguyễn Thái Học, Phường Lê Lợi",
+            "HouseID": "Số 99B",
+            "TimeZoneCode": "UTC+7"
+          }
+        }
+      },
+      "PriceAndTaxCalculationItem": {
+        "Status": {
+          "CalculationStatusCode": "2"
+        },
+        "CountryCode": "VN",
+        "TaxationCharacteristicsCode": "312",
+        "TaxationCharacteristicsDeterminationMethodCode": "2",
+        "WithholdingTaxationCharacteristicsCode": " ",
+        "WithholdingTaxationCharacteristicsDeterminationMethodCode": "2",
+        "ItemMainDiscount": {
+          "Description": "Product Discount (%)",
+          "TypeCode": "7PR6",
+          "CategoryCode": "2",
+          "PurposeCode": "1000",
+          "Rate": {
+            "DecimalValue": "-23.0",
+            "MeasureUnitCode": "P1"
+          },
+          "CalculationBasis": {
+            "BaseCode": "1",
+            "Amount": "222845.0"
+          },
+          "CalculatedAmount": "-51254.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "ManuallyChangedIndicator": "true",
+          "OriginCode": "2"
+        },
+        "ItemMainPrice": {
+          "Description": "List Price",
+          "TypeCode": "7PR1",
+          "CategoryCode": "1",
+          "PurposeCode": "1000",
+          "Rate": {
+            "DecimalValue": "44569.0",
+            "CurrencyCode": "VND",
+            "BaseDecimalValue": "1.0",
+            "BaseMeasureUnitCode": "ZH0"
+          },
+          "RateBaseQuantityTypeCode": "ZH0",
+          "CalculationBasis": {
+            "BaseCode": "3",
+            "Quantity": "5.0",
+            "QuantityTypeCode": "ZH0",
+            "Amount": "0.0"
+          },
+          "CalculatedAmount": "222845.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "FixationCode": "4",
+          "OriginCode": "3"
+        },
+        "ItemMainTotal": {
+          "Description": "Total Item Net Value",
+          "Rate": {
+            "DecimalValue": "34318.0",
+            "CurrencyCode": "VND",
+            "BaseDecimalValue": "1.0",
+            "BaseMeasureUnitCode": "ZH0"
+          },
+          "RateBaseQuantityTypeCode": "ZH0",
+          "CalculationBasis": {
+            "BaseCode": "3",
+            "Quantity": "5.0",
+            "QuantityTypeCode": "ZH0",
+            "Amount": "0.0"
+          },
+          "CalculatedAmount": "171591.0",
+          "RoundingDifferenceAmount": "0.0",
+          "EffectiveIndicator": "true",
+          "FixationCode": "4",
+          "OriginCode": "3"
+        },
+        "ItemPriceComponent": [
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae0d757",
+            "Description": "Cost",
+            "MajorLevelOrdinalNumberValue": "81",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "0008",
+            "CategoryCode": "1",
+            "PurposeCode": "4110",
+            "Rate": {
+              "DecimalValue": "27714000.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1000.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "138570.0",
+            "RoundingDifferenceAmount": "0.0",
+            "ManuallyChangedIndicator": "true",
+            "OriginCode": "2"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae2d757",
+            "Description": "List Price",
+            "MajorLevelOrdinalNumberValue": "10",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR1",
+            "CategoryCode": "1",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "44569.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "222845.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae2f757",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "11",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-3.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "222845.0"
+            },
+            "CalculatedAmount": "-6685.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "InactivityReasonCode": "5",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae31757",
+            "Description": "Total Item Net Value",
+            "MajorLevelOrdinalNumberValue": "50",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "34318.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "171591.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae33757",
+            "Description": "Total Item Net Value",
+            "MajorLevelOrdinalNumberValue": "78",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "34318.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "171591.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae35757",
+            "Description": "Total Net Value",
+            "MajorLevelOrdinalNumberValue": "80",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "34318.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "171591.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae37757",
+            "Description": "Profit Margin",
+            "MajorLevelOrdinalNumberValue": "83",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "6604.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "33021.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae39757",
+            "Description": "Profit Margin (%)",
+            "MajorLevelOrdinalNumberValue": "84",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "19.244",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "171591.0"
+            },
+            "CalculatedAmount": "33021.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae3b757",
+            "Description": "Tax Values",
+            "MajorLevelOrdinalNumberValue": "90",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "0TTE",
+            "CategoryCode": "4",
+            "PurposeCode": "5100",
+            "Rate": {
+              "DecimalValue": "0.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "171591.0"
+            },
+            "CalculatedAmount": "0.0",
+            "RoundingDifferenceAmount": "0.0",
+            "GroupedIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae3d757",
+            "Description": "Total",
+            "MajorLevelOrdinalNumberValue": "100",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "36034.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "180171.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae3f757",
+            "Description": "Item Discounts",
+            "MajorLevelOrdinalNumberValue": "110",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "-10251.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "-51254.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae41757",
+            "Description": "Header Discounts",
+            "MajorLevelOrdinalNumberValue": "111",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "0.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "0.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae43757",
+            "Description": "Total Given Discounts (%)",
+            "MajorLevelOrdinalNumberValue": "112",
+            "MinorLevelOrdinalNumberValue": "1",
+            "Rate": {
+              "DecimalValue": "-23.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "222845.0"
+            },
+            "CalculatedAmount": "-51254.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bb01ae45757",
+            "Description": "List Price",
+            "MajorLevelOrdinalNumberValue": "940",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR1",
+            "CategoryCode": "1",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "44569.0",
+              "CurrencyCode": "VND",
+              "BaseDecimalValue": "1.0",
+              "BaseMeasureUnitCode": "ZH0"
+            },
+            "RateBaseQuantityTypeCode": "ZH0",
+            "CalculationBasis": {
+              "BaseCode": "3",
+              "Quantity": "5.0",
+              "QuantityTypeCode": "ZH0",
+              "Amount": "0.0"
+            },
+            "CalculatedAmount": "222845.0",
+            "RoundingDifferenceAmount": "0.0",
+            "FixationCode": "4",
+            "OriginCode": "3"
+          },
+          {
+            "UUID": "09a66ac2-9e86-1fe0-8d8a-4bc51ef29757",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "11",
+            "MinorLevelOrdinalNumberValue": "2",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-23.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "222845.0"
+            },
+            "CalculatedAmount": "-51254.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "ManuallyChangedIndicator": "true",
+            "OriginCode": "2"
+          },
+          {
+            "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b5c8d4",
+            "Description": "Value Added Tax (%)",
+            "MajorLevelOrdinalNumberValue": "90",
+            "MinorLevelOrdinalNumberValue": "2",
+            "TypeCode": "VN1",
+            "CategoryCode": "4",
+            "PurposeCode": "5100",
+            "Rate": {
+              "DecimalValue": "5.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "171591.0"
+            },
+            "CalculatedAmount": "8580.0",
+            "RoundingDifferenceAmount": "0.0",
+            "EffectiveIndicator": "true",
+            "OriginCode": "1"
+          },
+          {
+            "UUID": "ef171135-51cb-1fd0-8d8a-9caeb4379fb7",
+            "Description": "Product Discount (%)",
+            "MajorLevelOrdinalNumberValue": "941",
+            "MinorLevelOrdinalNumberValue": "1",
+            "TypeCode": "7PR6",
+            "CategoryCode": "2",
+            "PurposeCode": "1000",
+            "Rate": {
+              "DecimalValue": "-3.0",
+              "MeasureUnitCode": "P1"
+            },
+            "CalculationBasis": {
+              "BaseCode": "1",
+              "Amount": "222845.0"
+            },
+            "CalculatedAmount": "-6685.0",
+            "RoundingDifferenceAmount": "0.0",
+            "FixationCode": "4",
+            "InactivityReasonCode": "5",
+            "OriginCode": "3"
+          }
+        ],
+        "ItemProductTaxDetails": {
+          "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a168d4",
+          "ProductTax": {
+            "CountryCode": "VN",
+            "EventTypeCode": "310",
+            "TypeCode": "1",
+            "RateTypeCode": "3",
+            "BaseAmount": "171591.0",
+            "Percent": "5.0",
+            "BaseQuantity": "5.0",
+            "BaseQuantityTypeCode": "ZH0",
+            "Amount": "8580.0",
+            "InternalAmount": "8580.0",
+            "DueCategoryCode": "1"
+          },
+          "TransactionCurrencyProductTax": {
+            "CountryCode": "VN",
+            "EventTypeCode": "310",
+            "TypeCode": "1",
+            "RateTypeCode": "3",
+            "BaseAmount": "171591.0",
+            "Percent": "5.0",
+            "BaseQuantity": "5.0",
+            "BaseQuantityTypeCode": "ZH0",
+            "Amount": "8580.0",
+            "InternalAmount": "8580.0",
+            "DueCategoryCode": "1"
+          }
+        },
+        "ItemTaxationTerms": {
+          "SellerCountryCode": "VN",
+          "SellerTaxID": "12345678",
+          "SellerTaxIdentificationNumberTypeCode": "1",
+          "BuyerCountryCode": "VN",
+          "BuyerTaxID": "2802786670",
+          "BuyerTaxIdentificationNumberTypeCode": "1",
+          "TaxDate": "2025-05-19"
+        }
+      },
+      "OrgPrice": "0.0",
+      "TotalDiscAllocation": "0.0",
+      "PromotionID": "KM_GG_CT7"
+    }
+  ],
+  "CashDiscountTerms": {
+    "Code": "1012"
+  },
+  "PaymentControl": {
+    "PaymentProcessingCompanyUUID": "b522723c-e3b9-1edd-b0fa-6a1fbccbb1bd",
+    "PaymentProcessingCompanyID": "OPC_NA",
+    "PaymentProcessingBusinessPartnerUUID": "c7c931e4-27dc-1fd0-8bfa-1743fc5257bf",
+    "PaymentProcessingBusinessPartnerID": "3041818",
+    "ResponsibleEmployeeUUID": "635ba7f2-7d13-1eed-b38e-c8ffa1ec14c0",
+    "ResponsibleEmployeeID": "8000000423",
+    "PropertyMovementDirectionCode": "2"
+  },
+  "PriceAndTaxCalculation": {
+    "MainPrice": {
+      "Description": "List Price",
+      "TypeCode": "7PR1",
+      "CategoryCode": "1",
+      "PurposeCode": "1000",
+      "CalculationBasis": {
+        "BaseCode": "3",
+        "Amount": "0.0"
+      },
+      "CalculatedAmount": "715700.0",
+      "RoundingDifferenceAmount": "0.0",
+      "EffectiveIndicator": "true",
+      "FixationCode": "4",
+      "OriginCode": "3"
+    },
+    "MainTotal": {
+      "Description": "Total Item Net Value",
+      "CalculationBasis": {
+        "BaseCode": "3",
+        "Amount": "0.0"
+      },
+      "CalculatedAmount": "511661.0",
+      "RoundingDifferenceAmount": "0.0",
+      "EffectiveIndicator": "true",
+      "FixationCode": "4",
+      "OriginCode": "3"
+    },
+    "PriceComponent": [
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a1e8d4",
+        "Description": "List Price",
+        "MajorLevelOrdinalNumberValue": "10",
+        "MinorLevelOrdinalNumberValue": "1",
+        "TypeCode": "7PR1",
+        "TypeName": "List Price",
+        "CategoryCode": "1",
+        "CategoryName": "Price",
+        "PurposeCode": "1000",
+        "PurposeName": "General",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "715700.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a208d4",
+        "Description": "Product Discount (%)",
+        "MajorLevelOrdinalNumberValue": "11",
+        "MinorLevelOrdinalNumberValue": "2",
+        "TypeCode": "7PR6",
+        "TypeName": "Product Discount (%)",
+        "CategoryCode": "2",
+        "CategoryName": "Discount",
+        "PurposeCode": "1000",
+        "PurposeName": "General",
+        "Rate": {
+          "DecimalValue": "-28.509",
+          "MeasureUnitCode": "P1"
+        },
+        "CalculationBasis": {
+          "BaseCode": "1",
+          "Amount": "715700.0"
+        },
+        "CalculationBasisBaseName": "Percentage (of one hundred)",
+        "CalculatedAmount": "-204039.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "ManuallyChangedIndicator": "true",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a228d4",
+        "Description": "Total Item Net Value",
+        "MajorLevelOrdinalNumberValue": "50",
+        "MinorLevelOrdinalNumberValue": "3",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "511661.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a248d4",
+        "Description": "Total Item Net Value",
+        "MajorLevelOrdinalNumberValue": "78",
+        "MinorLevelOrdinalNumberValue": "4",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "511661.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a268d4",
+        "Description": "Total Net Value",
+        "MajorLevelOrdinalNumberValue": "80",
+        "MinorLevelOrdinalNumberValue": "5",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "511661.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a288d4",
+        "Description": "Cost",
+        "MajorLevelOrdinalNumberValue": "81",
+        "MinorLevelOrdinalNumberValue": "6",
+        "TypeCode": "0008",
+        "TypeName": "Cost",
+        "CategoryCode": "1",
+        "CategoryName": "Price",
+        "PurposeCode": "4110",
+        "PurposeName": "Inventory Valuation",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "401855.0",
+        "RoundingDifferenceAmount": "0.0",
+        "ManuallyChangedIndicator": "true",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a59351a2a8d4",
+        "Description": "Profit Margin",
+        "MajorLevelOrdinalNumberValue": "83",
+        "MinorLevelOrdinalNumberValue": "7",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "109806.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b488d4",
+        "Description": "Profit Margin (%)",
+        "MajorLevelOrdinalNumberValue": "84",
+        "MinorLevelOrdinalNumberValue": "8",
+        "Rate": {
+          "DecimalValue": "21.461",
+          "MeasureUnitCode": "P1"
+        },
+        "CalculationBasis": {
+          "BaseCode": "1",
+          "Amount": "511661.0"
+        },
+        "CalculationBasisBaseName": "Percentage (of one hundred)",
+        "CalculatedAmount": "109806.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b4a8d4",
+        "Description": "Tax Values",
+        "MajorLevelOrdinalNumberValue": "90",
+        "MinorLevelOrdinalNumberValue": "9",
+        "TypeCode": "0TTE",
+        "TypeName": "Tax",
+        "CategoryCode": "4",
+        "CategoryName": "Tax",
+        "PurposeCode": "5100",
+        "PurposeName": "Tax",
+        "Rate": {
+          "DecimalValue": "0.0",
+          "MeasureUnitCode": "P1"
+        },
+        "CalculationBasis": {
+          "BaseCode": "1",
+          "Amount": "511661.0"
+        },
+        "CalculationBasisBaseName": "Percentage (of one hundred)",
+        "CalculatedAmount": "0.0",
+        "RoundingDifferenceAmount": "0.0",
+        "GroupedIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b4e8d4",
+        "Description": "Total",
+        "MajorLevelOrdinalNumberValue": "100",
+        "MinorLevelOrdinalNumberValue": "11",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "537244.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b508d4",
+        "Description": "Item Discounts",
+        "MajorLevelOrdinalNumberValue": "110",
+        "MinorLevelOrdinalNumberValue": "12",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "-204039.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b528d4",
+        "Description": "Header Discounts",
+        "MajorLevelOrdinalNumberValue": "111",
+        "MinorLevelOrdinalNumberValue": "13",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "0.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b548d4",
+        "Description": "Total Given Discounts (%)",
+        "MajorLevelOrdinalNumberValue": "112",
+        "MinorLevelOrdinalNumberValue": "14",
+        "Rate": {
+          "DecimalValue": "-28.509",
+          "MeasureUnitCode": "P1"
+        },
+        "CalculationBasis": {
+          "BaseCode": "1",
+          "Amount": "715700.0"
+        },
+        "CalculationBasisBaseName": "Percentage (of one hundred)",
+        "CalculatedAmount": "-204039.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b568d4",
+        "Description": "List Price",
+        "MajorLevelOrdinalNumberValue": "940",
+        "MinorLevelOrdinalNumberValue": "15",
+        "TypeCode": "7PR1",
+        "TypeName": "List Price",
+        "CategoryCode": "1",
+        "CategoryName": "Price",
+        "PurposeCode": "1000",
+        "PurposeName": "General",
+        "CalculationBasis": {
+          "BaseCode": "3",
+          "Amount": "0.0"
+        },
+        "CalculationBasisBaseName": "Quantity",
+        "CalculatedAmount": "715700.0",
+        "RoundingDifferenceAmount": "0.0",
+        "FixationCode": "4",
+        "OriginCode": "3"
+      },
+      {
+        "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b708d4",
+        "Description": "Value Added Tax (%)",
+        "MajorLevelOrdinalNumberValue": "90",
+        "MinorLevelOrdinalNumberValue": "10",
+        "TypeCode": "VN1",
+        "TypeName": "Value Added Tax (%)",
+        "CategoryCode": "4",
+        "CategoryName": "Tax",
+        "PurposeCode": "5100",
+        "PurposeName": "Tax",
+        "Rate": {
+          "DecimalValue": "5.0",
+          "MeasureUnitCode": "P1"
+        },
+        "CalculationBasis": {
+          "BaseCode": "1",
+          "Amount": "511661.0"
+        },
+        "CalculationBasisBaseName": "Percentage (of one hundred)",
+        "CalculatedAmount": "25583.0",
+        "RoundingDifferenceAmount": "0.0",
+        "EffectiveIndicator": "true",
+        "OriginCode": "3"
+      }
+    ],
+    "ProductTaxDetails": {
+      "UUID": "e12f79d8-fc3d-1fe0-8d8a-a5b069b588d4",
+      "TaxationCharacteristicsCode": "312",
+      "TransactionCurrencyProductTax": {
+        "CountryCode": "VN",
+        "EventTypeCode": "310",
+        "TypeCode": "1",
+        "RateTypeCode": "3",
+        "BaseAmount": "511661.0",
+        "Percent": "5.0",
+        "Amount": "25583.0",
+        "InternalAmount": "25583.0",
+        "DueCategoryCode": "1"
+      },
+      "ProductTax": {
+        "CountryCode": "VN",
+        "EventTypeCode": "310",
+        "TypeCode": "1",
+        "RateTypeCode": "3",
+        "BaseAmount": "511661.0",
+        "Percent": "5.0",
+        "Amount": "25583.0",
+        "InternalAmount": "25583.0",
+        "DueCategoryCode": "1"
+      }
+    },
+    "TaxationTerms": {
+      "SellerCountryCode": "VN",
+      "SellerTaxID": "12345678",
+      "SellerTaxIdentificationNumberTypeCode": "1",
+      "BuyerCountryCode": "VN",
+      "BuyerTaxID": "2802786670",
+      "BuyerTaxIdentificationNumberTypeCode": "1",
+      "TaxDate": "2025-05-19"
+    }
+  },
+  "TextCollection": {
+    "Text": {
+      "TypeCode": "10011",
+      "ContentText": "Xuất bán hàng"
+    }
+  }
+}
