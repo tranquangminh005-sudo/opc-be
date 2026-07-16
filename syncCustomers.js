@@ -4,6 +4,7 @@ const xml2js = require('xml2js');
 require('dotenv').config({ path: '../.env' });
 
 // 1. CẤU HÌNH DATABASE
+require('dotenv').config();
 const dbConfig = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,

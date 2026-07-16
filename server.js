@@ -582,11 +582,26 @@ app.post('/api/chat', async (req, res) => {
 
 
 // ==========================================
-// 6. KHỞI ĐỘNG SERVER
+// 6. KIỂM TRA DATABASE VÀ KHỞI ĐỘNG SERVER
 // ==========================================
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`\n🚀 Hệ thống đã sẵn sàng!`);
-    console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
+const PORT = process.env.PORT || 3000;
+
+sql.connect(dbConfig).then(() => {
+    console.log("\n🟢 [THÀNH CÔNG] Đã kết nối tới Database SQL Server (IP: " + dbConfig.server + ")");
+    app.listen(PORT, () => {
+        console.log(`🚀 Hệ thống đã sẵn sàng!`);
+        console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
+    });
+}).catch(err => {
+    console.error("\n🔴 [LỖI NGHIÊM TRỌNG] Không thể kết nối SQL Server tại IP:", dbConfig.server);
+    console.error("Chi tiết lỗi:", err.message);
+    console.error("Vui lòng kiểm tra lại địa chỉ IP, User, Password trong file .env");
+    
+    // Vẫn khởi động web server để Render không báo lỗi Timeout Port Binding,
+    // nhưng in ra lỗi đỏ để sếp dễ thấy trong Logs.
+    app.listen(PORT, () => {
+        console.log(`🚀 Hệ thống đã lên sóng (NHƯNG KHÔNG CÓ DATA)!`);
+        console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
+    });
 });
 // Đặt trang mặc định là login.html khi truy cập http://localhost:3000/
