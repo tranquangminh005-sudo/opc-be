@@ -373,59 +373,69 @@ app.get('/api/dashboard', async (req, res) => {
             const empId = req.headers['employeeid'];
             
             let dieuKienLoc = "";
-            if (role === 'ADMIN') {
-                dieuKienLoc = "";
-            } else if (role === 'SALES') {
-                dieuKienLoc = `AND O.EmployeeID = @empId`;
-            } else {
+            let params = [];
+            let paramIndex = 1;
+            
+            let keywordParam = `%${req.query.q || ''}%`;
+            params.push(keywordParam);
+            
+            let queryStr = `
+                SELECT ${usePostgres ? '' : 'TOP 500 '} O."OrderID", O."PostingDate", C."CustomerName", O."TotalRevenue", O."OrderStatus", O."DistributionChannel", E."EmployeeName"
+                FROM "Orders" O
+                LEFT JOIN "Customers" C ON O."CustomerID" = C."CustomerID"
+                LEFT JOIN "Employees" E ON O."EmployeeID" = E."EmployeeID"
+                WHERE (O."OrderID" LIKE $1 OR C."CustomerName" LIKE $1 OR E."EmployeeName" LIKE $1)
+            `;
+
+            if (role === 'SALES') {
+                paramIndex++;
+                dieuKienLoc = ` AND O."EmployeeID" = $${paramIndex}`;
+                params.push(empId);
+            } else if (role !== 'ADMIN') {
                 return res.status(403).json({ success: false, message: "Thẻ giả mạo!" });
             }
+            queryStr += dieuKienLoc;
 
-            const keyword = req.query.q || '';
-            const fromDate = req.query.from || '';
-            const toDate = req.query.to || '';
-            const pool = await sql.connect(dbConfig);
-            let queryStr = `
-                SELECT TOP 500 O.OrderID, O.PostingDate, C.CustomerName, O.TotalRevenue, O.OrderStatus, O.DistributionChannel, E.EmployeeName
-                FROM Orders O
-                LEFT JOIN Customers C ON O.CustomerID = C.CustomerID
-                LEFT JOIN Employees E ON O.EmployeeID = E.EmployeeID
-                WHERE (O.OrderID LIKE @kw OR C.CustomerName LIKE @kw OR E.EmployeeName LIKE @kw OR CONVERT(VARCHAR, O.PostingDate, 103) LIKE @kw)
-                ${dieuKienLoc}
-            `;
-            if(fromDate) queryStr += ` AND O.PostingDate >= @from`;
-            if(toDate) queryStr += ` AND O.PostingDate <= @to`;
-            queryStr += ` ORDER BY O.PostingDate DESC`;
+            if (req.query.from) {
+                paramIndex++;
+                queryStr += ` AND O."PostingDate" >= $${paramIndex}`;
+                params.push(new Date(req.query.from + 'T00:00:00.000Z'));
+            }
+            if (req.query.to) {
+                paramIndex++;
+                queryStr += ` AND O."PostingDate" <= $${paramIndex}`;
+                params.push(new Date(req.query.to + 'T23:59:59.999Z'));
+            }
+
+            queryStr += ` ORDER BY O."PostingDate" DESC ${usePostgres ? 'LIMIT 500' : ''}`;
             
-            let reqObj = pool.request().input('kw', sql.NVarChar, `%${keyword}%`);
-            if(role === 'SALES') reqObj.input('empId', sql.VarChar, empId);
-            if(fromDate) reqObj.input('from', sql.DateTime, new Date(fromDate + 'T00:00:00.000Z'));
-            if(toDate) reqObj.input('to', sql.DateTime, new Date(toDate + 'T23:59:59.999Z'));
-            
-            const searchResult = await reqObj.query(queryStr);
-        res.json({ success: true, results: searchResult.recordset });
-    } catch (err) {
-        res.status(500).json({ success: false });
-    }
-});
+            const searchResult = await dbQuery(queryStr, params);
+            res.json({ success: true, results: searchResult });
+        } catch (err) {
+            console.error("Lỗi API Search:", err);
+            res.status(500).json({ success: false });
+        }
+    });
 
 app.get('/api/order-detail/:id', async (req, res) => {
     try {
-        const pool = await sql.connect(dbConfig);
-        const orderInfo = await pool.request().input('id', sql.VarChar, req.params.id).query(`
-            SELECT O.*, C.CustomerName 
-            FROM Orders O 
-            LEFT JOIN Customers C ON O.CustomerID = C.CustomerID 
-            WHERE O.OrderID = @id
-        `);
-        const items = await pool.request().input('id', sql.VarChar, req.params.id).query(`
+        const orderInfo = await dbQuery(`
+            SELECT O.*, C."CustomerName" 
+            FROM "Orders" O 
+            LEFT JOIN "Customers" C ON O."CustomerID" = C."CustomerID" 
+            WHERE O."OrderID" = $1
+        `, [req.params.id]);
+        
+        const items = await dbQuery(`
             SELECT * 
-            FROM OrderItems 
-            WHERE OrderID = @id
-            ORDER BY LineNumber ASC
-        `);
-        res.json({ success: true, order: orderInfo.recordset[0], items: items.recordset });
+            FROM "OrderItems" 
+            WHERE "OrderID" = $1
+            ORDER BY "LineNumber" ASC
+        `, [req.params.id]);
+        
+        res.json({ success: true, order: orderInfo[0], items: items });
     } catch (err) {
+        console.error("Lỗi API Order Detail:", err);
         res.status(500).json({ success: false });
     }
 });
@@ -454,10 +464,10 @@ const chatTools = [{
   functionDeclarations: [
     {
       name: "execute_sql",
-      description: "Truy vấn dữ liệu từ cơ sở dữ liệu. Sử dụng T-SQL (SQL Server). Bảng Orders, OrderDetails, Employees, Customers, Products.",
+      description: `Truy vấn dữ liệu từ cơ sở dữ liệu. Sử dụng ${usePostgres ? 'PostgreSQL' : 'T-SQL (SQL Server)'}. Bảng "Orders", "OrderDetails", "Employees", "Customers", "Products". Nhớ dùng dấu nháy kép cho tên bảng và cột khi dùng PostgreSQL.`,
       parameters: {
         type: SchemaType.OBJECT,
-        properties: { query: { type: SchemaType.STRING, description: "Câu lệnh SQL SELECT cần thực thi." } },
+        properties: { query: { type: SchemaType.STRING, description: `Câu lệnh SQL SELECT cần thực thi (cú pháp ${usePostgres ? 'PostgreSQL' : 'SQL Server'}).` } },
         required: ["query"]
       }
     },
@@ -498,22 +508,18 @@ app.post('/api/chat', async (req, res) => {
             noiQuyTXT = fs.readFileSync('luat_AI.txt', 'utf8');
         }
 
-        const systemPrompt = `[NỘI QUY CÔNG TY]:\n${noiQuyTXT}\n[NGƯỜI DÙNG HIỆN TẠI]: Role là ${role}, Mã là ${employeeId}.
-        - Nếu SALES: Khi truy vấn bảng Orders, BẮT BUỘC thêm điều kiện WHERE EmployeeID = '${employeeId}'. CẤM xóa đơn.
+        const systemPrompt = `[NỘI QUY CÔNG TY]:\n${noiQuyTXT}\n[NGƯỜI DÙNG HIỆN TẠI]: Role là ${role}, Mã là ${employeeId}. Đang dùng Database: ${usePostgres ? 'PostgreSQL' : 'SQL Server'}.
+        - Nếu SALES: Khi truy vấn bảng Orders, BẮT BUỘC thêm điều kiện WHERE "EmployeeID" = '${employeeId}'. CẤM xóa đơn.
         - Nếu ADMIN: Toàn quyền.
         
-        [CẤU TRÚC CƠ SỞ DỮ LIỆU SQL SERVER]:
-        - Customers(CustomerID, CustomerName, Email, Phone, ContactName, DunsID, DiscountCode, LastSyncDate). Lưu ý: Cột DiscountCode chứa mã chiết khấu thanh toán (Vd: Z028, Z014).
-        - Discounts(DiscountCode, DiscountName, DiscountPercent). Dùng bảng này để tra cứu ý nghĩa phần trăm của mã giảm giá.
-        - Orders(OrderID, CustomerID, EmployeeID, PostingDate, OrderStatus, DistributionChannel, TotalRevenue, SyncDate).
-        - OrderDetails(OrderID, ProductID, Quantity, Amount).
-        - Products(ProductID, ProductName, UnitCode).
+        [CẤU TRÚC CƠ SỞ DỮ LIỆU]:
+        - Bảng "Customers" ("CustomerID", "CustomerName", "Email", "Phone", "ContactName", "DunsID", "DiscountCode", "LastSyncDate"). Lưu ý: "DiscountCode" chứa mã chiết khấu thanh toán (Vd: Z028, Z014).
+        - Bảng "Discounts" ("DiscountCode", "DiscountName", "DiscountPercent"). 
+        - Bảng "Orders" ("OrderID", "CustomerID", "EmployeeID", "PostingDate", "OrderStatus", "DistributionChannel", "TotalRevenue", "SyncDate").
+        - Bảng "OrderDetails" ("OrderID", "ProductID", "Quantity", "Amount").
+        - Bảng "Products" ("ProductID", "ProductName", "UnitCode").
         
-        [MẸO TRUY VẤN DỮ LIỆU]:
-        - Khi hỏi về "chiết khấu", "discount" hoặc "bao nhiêu phần trăm": Tìm mã DiscountCode trong bảng Customers, sau đó JOIN với bảng Discounts (ON Customers.DiscountCode = Discounts.DiscountCode) để lấy DiscountName và DiscountPercent.
-        - Khi hỏi "số điện thoại": Lấy cột Phone từ bảng Customers.
-        - Khi hỏi "khách hàng đã mua bao nhiêu": Dùng hàm SUM(TotalRevenue) từ bảng Orders JOIN với Customers.
-        - Bắt buộc dùng LIKE N'%từ_khóa%' khi tìm kiếm tiếng Việt.`;
+        [LƯU Ý QUAN TRỌNG]: ${usePostgres ? 'Luôn luôn sử dụng Dấu Nháy Kép (") bọc tên Bảng và tên Cột trong PostgreSQL. Dùng LIMIT thay cho TOP.' : 'Sử dụng T-SQL tiêu chuẩn cho SQL Server. Dùng TOP thay cho LIMIT.'}`;
 
         let fullHistory = [{ role: "user", parts: [{ text: systemPrompt }] }, { role: "model", parts: [{ text: "Đã rõ." }] }];
         if (history && Array.isArray(history)) {
@@ -534,8 +540,6 @@ app.post('/api/chat', async (req, res) => {
             if (responseParts && responseParts.length > 0) {
                 const call = responseParts[0];
                 let apiResponse = "";
-                let pool;
-                try { pool = await sql.connect(dbConfig); } catch(e) { pool = sql; } // Tận dụng global pool nếu đã connect
                 
                 if (call.name === "execute_sql") {
                     let sqlQuery = call.args.query;
@@ -547,10 +551,18 @@ app.post('/api/chat', async (req, res) => {
                        apiResponse = JSON.stringify({ error: "Lỗi: Chỉ cho phép lệnh SELECT." });
                     } else {
                        try { 
-                           const dbRes = await pool.query(sqlQuery); 
-                           const dataGioiHan = dbRes.recordset.slice(0, 5); 
+                           let dbRes;
+                           if (usePostgres) {
+                               const pgRes = await pgPool.query(sqlQuery);
+                               dbRes = pgRes.rows;
+                           } else {
+                               const sqlPool = await sql.connect(dbConfig);
+                               const sqlRes = await sqlPool.query(sqlQuery);
+                               dbRes = sqlRes.recordset;
+                           }
+                           const dataGioiHan = dbRes.slice(0, 5); 
                            apiResponse = JSON.stringify(dataGioiHan); 
-                           console.log(`[SQL TRẢ VỀ THÀNH CÔNG]: Lấy được ${dbRes.recordset.length} dòng.`);
+                           console.log(`[SQL TRẢ VỀ THÀNH CÔNG]: Lấy được ${dbRes.length} dòng.`);
                        } catch(e) { 
                            apiResponse = JSON.stringify({ error: e.message }); 
                            console.log(`[LỖI SQL]: ${e.message}`);
@@ -560,21 +572,30 @@ app.post('/api/chat', async (req, res) => {
                 else if (call.name === "delete_order") {
                     if (role === 'ADMIN') {
                         try {
-                            await pool.request().input('id', sql.VarChar, call.args.orderId).query(`DELETE FROM OrderDetails WHERE OrderID = @id; DELETE FROM Orders WHERE OrderID = @id;`);
+                            await dbQuery(`DELETE FROM "OrderDetails" WHERE "OrderID" = $1`, [call.args.orderId]);
+                            await dbQuery(`DELETE FROM "Orders" WHERE "OrderID" = $1`, [call.args.orderId]);
                             apiResponse = JSON.stringify({ success: `Đã xóa đơn ${call.args.orderId}` });
                         } catch(e) { apiResponse = JSON.stringify({ error: e.message }); }
                     } else { apiResponse = JSON.stringify({ error: "Access Denied." }); }
                 }
                 else if (call.name === "create_order") {
                     try {
-                        const orderResult = await pool.request()
-                            .input('custId', sql.VarChar, call.args.customerId)
-                            .input('empId', sql.VarChar, employeeId)
-                            .query(`INSERT INTO Orders (CustomerID, EmployeeID, OrderDate, Status) VALUES (@custId, @empId, GETDATE(), 'Pending'); SELECT SCOPE_IDENTITY() AS NewOrderID;`);
-                        const newOrderId = orderResult.recordset[0].NewOrderID;
-                        await pool.request()
-                            .input('oId', sql.Int, newOrderId).input('pId', sql.VarChar, call.args.productId).input('qty', sql.Int, call.args.quantity)
-                            .query(`INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES (@oId, @pId, @qty);`);
+                        let newOrderId;
+                        if (usePostgres) {
+                            const orderResult = await pgPool.query(`INSERT INTO "Orders" ("OrderID", "CustomerID", "EmployeeID", "PostingDate", "OrderStatus") VALUES (gen_random_uuid()::varchar(50), $1, $2, CURRENT_TIMESTAMP, 'Pending') RETURNING "OrderID"`, [call.args.customerId, employeeId]);
+                            newOrderId = orderResult.rows[0].OrderID;
+                            await pgPool.query(`INSERT INTO "OrderDetails" ("OrderID", "ProductID", "Quantity") VALUES ($1, $2, $3)`, [newOrderId, call.args.productId, call.args.quantity]);
+                        } else {
+                            const sqlPool = await sql.connect(dbConfig);
+                            const orderResult = await sqlPool.request()
+                                .input('custId', sql.VarChar, call.args.customerId)
+                                .input('empId', sql.VarChar, employeeId)
+                                .query(`INSERT INTO "Orders" ("CustomerID", "EmployeeID", "PostingDate", "OrderStatus") VALUES (@custId, @empId, GETDATE(), 'Pending'); SELECT SCOPE_IDENTITY() AS NewOrderID;`);
+                            newOrderId = orderResult.recordset[0].NewOrderID;
+                            await sqlPool.request()
+                                .input('oId', sql.Int, newOrderId).input('pId', sql.VarChar, call.args.productId).input('qty', sql.Int, call.args.quantity)
+                                .query(`INSERT INTO "OrderDetails" ("OrderID", "ProductID", "Quantity") VALUES (@oId, @pId, @qty);`);
+                        }
                         apiResponse = JSON.stringify({ success: `Tạo đơn thành công! Mã đơn: ${newOrderId}` });
                     } catch(e) { apiResponse = JSON.stringify({ error: e.message }); }
                 }
