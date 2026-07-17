@@ -1,5 +1,6 @@
 const express = require('express');
 const sql = require('mssql');
+const { Pool: PgPool } = require('pg');
 const cors = require('cors');
 const axios = require('axios');
 const path = require('path');
@@ -10,20 +11,20 @@ require('dotenv').config({ path: '.env' });
 const { GoogleGenerativeAI, SchemaType } = require('@google/generative-ai');
 const app = express();
 const corsOptions = {
-    origin: '*', // Cổng mặc định của Live Server VSCode
-     allowedHeaders: ['Content-Type', 'role', 'employeeid'],
+    origin: '*',
+    allowedHeaders: ['Content-Type', 'role', 'employeeid'],
     optionsSuccessStatus: 200
 };
 app.use(cors(corsOptions));
 app.use(express.json());
-
-// Trạm gác cơ bản: Ghi sổ toàn bộ ai đi vào API
 app.use(kiemTraVaGhiSo);
-// Đặt trang mặc định là login.html khi truy cập http://localhost:3000/
 
 // ==========================================
-// 1. CẤU HÌNH HỆ THỐNG
+// TỰ ĐỘNG PHÁT HIỆN: Xài PostgreSQL (Render) hay SQL Server (Local)?
 // ==========================================
+const usePostgres = !!process.env.DATABASE_URL;
+
+// Cấu hình SQL Server (Local)
 const dbConfig = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -35,6 +36,35 @@ const dbConfig = {
         trustServerCertificate: true
     }
 };
+
+// Cấu hình PostgreSQL (Render)
+let pgPool = null;
+if (usePostgres) {
+    pgPool = new PgPool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false }
+    });
+}
+
+// HÀM TRUNG GIAN: Gọi Database mà không cần biết đang xài loại nào
+async function dbQuery(queryText, params) {
+    if (usePostgres) {
+        const result = await pgPool.query(queryText, params);
+        return result.rows;
+    } else {
+        const pool = await sql.connect(dbConfig);
+        const request = pool.request();
+        if (params) {
+            params.forEach((val, i) => {
+                request.input(`p${i}`, val);
+            });
+            // Chuyển $1, $2... thành @p0, @p1... cho SQL Server
+            queryText = queryText.replace(/\$(\d+)/g, (_, n) => `@p${parseInt(n) - 1}`);
+        }
+        const result = await request.query(queryText);
+        return result.recordset;
+    }
+}
 
 // Cấu hình SAP
 const sapAuth = {
@@ -49,18 +79,12 @@ const sapSoapUrl = process.env.SAP_URL;
 app.post('/api/login', async (req, res) => {
     try {
         const { username, password } = req.body; 
-        const pool = await sql.connect(dbConfig); 
-        
-        const result = await pool.request()
-            .input('user', sql.NVarChar, username)
-            .input('pass', sql.NVarChar, password)
-            .query(`
-                SELECT EmployeeID, EmployeeName, Role 
-                FROM Employees 
-                WHERE Username = @user AND Password = @pass
-            `);
-        if (result.recordset.length > 0) {
-            const user = result.recordset[0];
+        const rows = await dbQuery(
+            `SELECT "EmployeeID", "EmployeeName", "Role" FROM "Employees" WHERE "Username" = $1 AND "Password" = $2`,
+            [username, password]
+        );
+        if (rows.length > 0) {
+            const user = rows[0];
             res.json({
                 success: true,
                 message: "Đăng nhập thành công!",
@@ -83,34 +107,31 @@ app.post('/api/login', async (req, res) => {
 
 app.get('/api/customers', async (req, res) => {
     try {
-        let pool = await sql.connect(dbConfig);
-        let result = await pool.request().query('SELECT CustomerID, CustomerName FROM Customers');
-        res.json(result.recordset);
+        const rows = await dbQuery('SELECT "CustomerID", "CustomerName" FROM "Customers"');
+        res.json(rows);
     } catch (err) {
         console.error("Lỗi Database Khách hàng:", err.message);
-        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+        res.status(500).json({ message: "Lỗi kết nối Database" });
     }
 });
 
 app.get('/api/products', async (req, res) => {
     try {
-        let pool = await sql.connect(dbConfig);
-        let result = await pool.request().query('SELECT ProductID, ProductName, UnitCode FROM Products');
-        res.json(result.recordset);
+        const rows = await dbQuery('SELECT "ProductID", "ProductName", "UnitCode" FROM "Products"');
+        res.json(rows);
     } catch (err) {
         console.error("Lỗi Database Sản phẩm:", err.message);
-        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+        res.status(500).json({ message: "Lỗi kết nối Database" });
     }
 });
 
 app.get('/api/employees', async (req, res) => {
     try {
-        const pool = await sql.connect(dbConfig);
-        const result = await pool.request().query('SELECT EmployeeID, EmployeeName FROM Employees ORDER BY EmployeeName');
-        res.json(result.recordset);
+        const rows = await dbQuery('SELECT "EmployeeID", "EmployeeName" FROM "Employees" ORDER BY "EmployeeName"');
+        res.json(rows);
     } catch (err) {
         console.error("Lỗi Database Nhân viên:", err.message);
-        res.status(500).json({ message: "Lỗi kết nối SQL Server" });
+        res.status(500).json({ message: "Lỗi kết nối Database" });
     }
 });
 
@@ -586,22 +607,50 @@ app.post('/api/chat', async (req, res) => {
 // ==========================================
 const PORT = process.env.PORT || 3000;
 
-sql.connect(dbConfig).then(() => {
-    console.log("\n🟢 [THÀNH CÔNG] Đã kết nối tới Database SQL Server (IP: " + dbConfig.server + ")");
-    app.listen(PORT, () => {
-        console.log(`🚀 Hệ thống đã sẵn sàng!`);
-        console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
-    });
-}).catch(err => {
-    console.error("\n🔴 [LỖI NGHIÊM TRỌNG] Không thể kết nối SQL Server tại IP:", dbConfig.server);
-    console.error("Chi tiết lỗi:", err.message);
-    console.error("Vui lòng kiểm tra lại địa chỉ IP, User, Password trong file .env");
+async function startServer() {
+    if (usePostgres) {
+        // Chế độ Render: Dùng PostgreSQL
+        try {
+            await pgPool.query('SELECT 1');
+            console.log("\n🟢 [THÀNH CÔNG] Đã kết nối tới PostgreSQL trên Render!");
+            
+            // Tự động tạo bảng nếu chưa có
+            console.log("🔧 Đang kiểm tra và khởi tạo cấu trúc Database...");
+            const fs = require('fs');
+            const setupSql = `
+                CREATE TABLE IF NOT EXISTS "Employees" ("EmployeeID" VARCHAR(50) PRIMARY KEY, "EmployeeName" VARCHAR(200), "Username" VARCHAR(100), "Password" VARCHAR(100), "Role" VARCHAR(50));
+                CREATE TABLE IF NOT EXISTS "Customers" ("CustomerID" VARCHAR(50) PRIMARY KEY, "CustomerName" VARCHAR(200), "Email" VARCHAR(200), "Phone" VARCHAR(50), "ContactName" VARCHAR(200), "DunsID" VARCHAR(50), "DiscountCode" VARCHAR(50), "LastSyncDate" TIMESTAMP);
+                CREATE TABLE IF NOT EXISTS "Discounts" ("DiscountCode" VARCHAR(50) PRIMARY KEY, "DiscountName" VARCHAR(200), "DiscountPercent" DECIMAL(5,2));
+                CREATE TABLE IF NOT EXISTS "Products" ("ProductID" VARCHAR(50) PRIMARY KEY, "ProductName" VARCHAR(200), "UnitCode" VARCHAR(50));
+                CREATE TABLE IF NOT EXISTS "Orders" ("OrderID" VARCHAR(50) PRIMARY KEY, "CustomerID" VARCHAR(50), "EmployeeID" VARCHAR(50), "PostingDate" TIMESTAMP, "OrderDate" TIMESTAMP, "OrderStatus" VARCHAR(50), "DistributionChannel" VARCHAR(100), "TotalRevenue" DECIMAL(18,2), "SyncDate" TIMESTAMP, "Status" VARCHAR(50));
+                CREATE TABLE IF NOT EXISTS "OrderDetails" ("OrderID" VARCHAR(50), "ProductID" VARCHAR(50), "Quantity" INTEGER, "Amount" DECIMAL(18,2));
+                CREATE TABLE IF NOT EXISTS "OrderItems" ("OrderID" VARCHAR(50), "LineNumber" INTEGER, "ProductID" VARCHAR(50), "Quantity" INTEGER, "Amount" DECIMAL(18,2));
+                
+                INSERT INTO "Employees" ("EmployeeID", "EmployeeName", "Username", "Password", "Role") VALUES ('E001', 'Admin', 'admin', '123456', 'ADMIN'), ('E002', 'Nhân viên Sales', 'sales', '123456', 'SALES') ON CONFLICT ("EmployeeID") DO NOTHING;
+                INSERT INTO "Customers" ("CustomerID", "CustomerName") VALUES ('C001', 'Công ty ABC'), ('C002', 'Công ty XYZ'), ('C003', 'Công ty 123') ON CONFLICT ("CustomerID") DO NOTHING;
+                INSERT INTO "Products" ("ProductID", "ProductName", "UnitCode") VALUES ('P001', 'Sản phẩm A', 'EA'), ('P002', 'Sản phẩm B', 'EA'), ('P003', 'Sản phẩm C', 'EA') ON CONFLICT ("ProductID") DO NOTHING;
+            `;
+            await pgPool.query(setupSql);
+            console.log("✅ Cấu trúc Database PostgreSQL đã sẵn sàng!");
+
+        } catch (err) {
+            console.error("\n🔴 [LỖI] Không thể kết nối PostgreSQL:", err.message);
+        }
+    } else {
+        // Chế độ Local: Dùng SQL Server
+        try {
+            await sql.connect(dbConfig);
+            console.log("\n🟢 [THÀNH CÔNG] Đã kết nối tới Database SQL Server (IP: " + dbConfig.server + ")");
+        } catch (err) {
+            console.error("\n🔴 [LỖI NGHIÊM TRỌNG] Không thể kết nối SQL Server tại IP:", dbConfig.server);
+            console.error("Chi tiết lỗi:", err.message);
+        }
+    }
     
-    // Vẫn khởi động web server để Render không báo lỗi Timeout Port Binding,
-    // nhưng in ra lỗi đỏ để sếp dễ thấy trong Logs.
     app.listen(PORT, () => {
-        console.log(`🚀 Hệ thống đã lên sóng (NHƯNG KHÔNG CÓ DATA)!`);
+        console.log(`🚀 Hệ thống đã sẵn sàng! (${usePostgres ? 'PostgreSQL - Render' : 'SQL Server - Local'})`);
         console.log(`👉 Hãy mở trình duyệt và truy cập: http://localhost:${PORT}`);
     });
-});
-// Đặt trang mặc định là login.html khi truy cập http://localhost:3000/
+}
+
+startServer();

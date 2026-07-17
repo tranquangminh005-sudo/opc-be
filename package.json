@@ -9,6 +9,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "mssql": "^12.6.0",
+    "pg": "^8.22.0",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0",
     "xml2js": "^0.6.2"
